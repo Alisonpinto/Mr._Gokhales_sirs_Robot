@@ -26,6 +26,8 @@ A custom **6-DOF robotic arm** with a **synchronized parallel-linkage gripper** 
 | **Parallel-Linkage Gripper in Gazebo** | <img src="screenshots/broken_gz_claw.png" alt="Robotic arm and gripper in Gazebo" width="480"> |
 | **Gazebo Arm Overview** | <img src="screenshots/zoom_view.png" alt="Gazebo overview of the robotic arm" width="480"> |
 | **RViz2 Live Sync** | <img src="screenshots/rviz2.png" alt="Robotic arm in RViz2" width="480"> |
+| **One-Command Dual-Sim Launch (Gazebo + RViz2)** | <img src="screenshots/cmd.png" alt="Gazebo Sim and RViz2 launched together with one command" width="480"> |
+
 
 ---
 
