@@ -22,8 +22,8 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
   Gripper (joint_6): 0 = closed ... 1.5 rad (86 deg) = fully open.
   joint_3 upper is 65 deg: beyond ~70 deg the wrist hits the upper arm (collision check on the CAD meshes).
   Change these after calibrating against the real servos. -->
-  <xacro:property name="joint_1_lower" value="-1.5708"/>
-  <xacro:property name="joint_1_upper" value="1.5708"/>
+  <xacro:property name="joint_1_lower" value="-3.1416"/>
+  <xacro:property name="joint_1_upper" value="3.1416"/>
   <xacro:property name="joint_2_lower" value="-1.5708"/>
   <xacro:property name="joint_2_upper" value="1.5708"/>
   <xacro:property name="joint_3_lower" value="-1.5708"/>
