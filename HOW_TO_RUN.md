@@ -128,3 +128,16 @@ Press **`Ctrl+C`** in the terminal running `ros2 launch`. `sim.launch.py` is con
 > source ~/robotic_arm_ws/install/setup.bash
 > ros2 run joint_state_publisher_gui joint_state_publisher_gui
 > ```
+
+---
+
+### MoveIt 2 Standalone (RViz2 MotionPlanning)
+
+```bash
+cd ~/robotic_arm_ws
+source /opt/ros/$ROS_DISTRO/setup.bash
+colcon build --packages-select robotic_arm_moveit_config --symlink-install
+source install/setup.bash
+
+ros2 launch robotic_arm_moveit_config move_group.launch.py use_rviz:=true standalone:=true use_sim_time:=false
+```
