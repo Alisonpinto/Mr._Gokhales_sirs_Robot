@@ -116,10 +116,39 @@ def generate_launch_description():
         output="screen",
     )
 
-    start_controllers_after_spawn = RegisterEventHandler(
+    gripper_controller_spawner = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=[
+            "gripper_controller",
+            "--controller-manager",
+            "/controller_manager",
+            "--controller-manager-timeout",
+            "120",
+            "--param-file",
+            PathJoinSubstitution(
+                [pkg_share, "gazebo", "config", "robot_controllers.yaml"]
+            ),
+        ],
+        output="screen",
+    )
+
+    start_joint_state_after_spawn = RegisterEventHandler(
         OnProcessExit(
             target_action=spawn_robot,
-            on_exit=[joint_state_spawner, arm_controller_spawner],
+            on_exit=[joint_state_spawner],
+        )
+    )
+    start_arm_after_joint_state = RegisterEventHandler(
+        OnProcessExit(
+            target_action=joint_state_spawner,
+            on_exit=[arm_controller_spawner],
+        )
+    )
+    start_gripper_after_arm = RegisterEventHandler(
+        OnProcessExit(
+            target_action=arm_controller_spawner,
+            on_exit=[gripper_controller_spawner],
         )
     )
 
@@ -131,7 +160,9 @@ def generate_launch_description():
             gazebo,
             robot_state_publisher,
             clock_bridge,
-            start_controllers_after_spawn,
+            start_joint_state_after_spawn,
+            start_arm_after_joint_state,
+            start_gripper_after_arm,
             spawn_robot,
         ]
     )
