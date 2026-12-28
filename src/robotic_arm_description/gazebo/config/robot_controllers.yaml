@@ -6,7 +6,10 @@ controller_manager:
       type: joint_state_broadcaster/JointStateBroadcaster
 
     arm_controller:
-      type: forward_command_controller/ForwardCommandController
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
 
 arm_controller:
   ros__parameters:
@@ -16,6 +19,18 @@ arm_controller:
       - joint_3
       - joint_4
       - joint_5
-      - joint_6
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
 
-    interface_name: position
+gripper_controller:
+  ros__parameters:
+    joints:
+      - joint_6
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
