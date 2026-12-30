@@ -237,7 +237,8 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
     <child link="left_gear_link"/>
     <origin xyz="0.038 0.00255 0.019522" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
-    <limit lower="${joint_6_lower}" upper="${joint_6_upper}" effort="0.17" velocity="8.0"/>
+    <limit lower="${joint_6_lower}" upper="${joint_6_upper}" effort="1.0" velocity="8.0"/>
+    <dynamics damping="0.05" friction="0.0"/>
   </joint>
 
   <!-- passive gripper linkage: revolute, each held by its own JointPositionController
@@ -248,6 +249,8 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
     <origin xyz="0.038 -0.02435 0.019491" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="-1.5" upper="0.0" effort="0.17" velocity="8.0"/>
+    <dynamics damping="0.005" friction="0.0"/>
+    <mimic joint="joint_6" multiplier="-1.0" offset="0.0"/>
   </joint>
 
   <joint name="left_finger_joint" type="revolute">
@@ -256,6 +259,8 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
     <origin xyz="0.030724 0.00127 -0.006272" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="-1.5" upper="0.0" effort="0.17" velocity="8.0"/>
+    <dynamics damping="0.005" friction="0.0"/>
+    <mimic joint="joint_6" multiplier="-1.0" offset="0.0"/>
   </joint>
 
   <joint name="right_finger_joint" type="revolute">
@@ -264,6 +269,8 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
     <origin xyz="0.030719 -0.001378 -0.00624" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="0.0" upper="1.5" effort="0.17" velocity="8.0"/>
+    <dynamics damping="0.005" friction="0.0"/>
+    <mimic joint="joint_6" multiplier="1.0" offset="0.0"/>
   </joint>
 
   <joint name="left_grip_link_joint" type="revolute">
@@ -272,6 +279,8 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
     <origin xyz="0.058 -0.00635 0.007" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="0.0" upper="1.5" effort="0.17" velocity="8.0"/>
+    <dynamics damping="0.005" friction="0.0"/>
+    <mimic joint="joint_6" multiplier="1.0" offset="0.0"/>
   </joint>
 
   <joint name="right_grip_link_joint" type="revolute">
@@ -280,6 +289,8 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
     <origin xyz="0.058 -0.01635 0.007" rpy="0 0 0"/>
     <axis xyz="0 0 1"/>
     <limit lower="-1.5" upper="0.0" effort="0.17" velocity="8.0"/>
+    <dynamics damping="0.005" friction="0.0"/>
+    <mimic joint="joint_6" multiplier="-1.0" offset="0.0"/>
   </joint>
 
   <joint name="tcp_joint" type="fixed">
@@ -337,6 +348,7 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
       name="gz_ros2_control::GazeboSimROS2ControlPlugin">
 
       <parameters>$(find robotic_arm_description)/gazebo/config/robot_controllers.yaml</parameters>
+      <position_proportional_gain>1.0</position_proportional_gain>
 
     </plugin>
   </gazebo>
@@ -396,42 +408,74 @@ Units: metres / radians. Meshes are in millimetres, scaled by 0.001.
     <plugin filename="ignition-gazebo-joint-position-controller-system"
             name="ignition::gazebo::systems::JointPositionController">
       <joint_name>right_gear_joint</joint_name>
-      <p_gain>5.0</p_gain>
-      <i_gain>0.05</i_gain>
-      <d_gain>0.5</d_gain>
+      <p_gain>0.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.05</d_gain>
     </plugin>
     <plugin filename="ignition-gazebo-joint-position-controller-system"
             name="ignition::gazebo::systems::JointPositionController">
       <joint_name>left_finger_joint</joint_name>
-      <p_gain>5.0</p_gain>
-      <i_gain>0.05</i_gain>
-      <d_gain>0.5</d_gain>
+      <p_gain>0.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.05</d_gain>
     </plugin>
     <plugin filename="ignition-gazebo-joint-position-controller-system"
             name="ignition::gazebo::systems::JointPositionController">
       <joint_name>right_finger_joint</joint_name>
-      <p_gain>5.0</p_gain>
-      <i_gain>0.05</i_gain>
-      <d_gain>0.5</d_gain>
+      <p_gain>0.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.05</d_gain>
     </plugin>
     <plugin filename="ignition-gazebo-joint-position-controller-system"
             name="ignition::gazebo::systems::JointPositionController">
       <joint_name>left_grip_link_joint</joint_name>
-      <p_gain>5.0</p_gain>
-      <i_gain>0.05</i_gain>
-      <d_gain>0.5</d_gain>
+      <p_gain>0.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.05</d_gain>
     </plugin>
     <plugin filename="ignition-gazebo-joint-position-controller-system"
             name="ignition::gazebo::systems::JointPositionController">
       <joint_name>right_grip_link_joint</joint_name>
-      <p_gain>5.0</p_gain>
-      <i_gain>0.05</i_gain>
-      <d_gain>0.5</d_gain>
+      <p_gain>0.5</p_gain>
+      <i_gain>0.0</i_gain>
+      <d_gain>0.05</d_gain>
     </plugin>
 
     <plugin filename="ignition-gazebo-joint-state-publisher-system"
             name="ignition::gazebo::systems::JointStatePublisher"/>
 
+  </gazebo>
+
+  <!-- Disable internal contact jamming on gear/linkage bars; fingers retain full collision -->
+  <gazebo reference="left_gear_link">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="right_gear_link">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="left_grip_link">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+  <gazebo reference="right_grip_link">
+    <maxContacts>0</maxContacts>
+  </gazebo>
+
+  <!-- Finger contact friction and compliance for stable grasping -->
+  <gazebo reference="left_finger_link">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>100000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
+  </gazebo>
+  <gazebo reference="right_finger_link">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>100000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>0.1</maxVel>
   </gazebo>
 
 </robot>
