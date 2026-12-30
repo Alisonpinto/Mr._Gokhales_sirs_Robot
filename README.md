@@ -14,7 +14,15 @@ A custom **6-DOF robotic arm** with a **synchronized parallel-linkage gripper** 
 * **Full 6-DOF + 5-Passive-Joint Parallel Gripper** — 11 active joints controlled cleanly inside Gazebo Sim with custom URDF/XACRO physics and collision geometry.
 * **Real-Time Mimic Architecture** — `joint_6` broadcasts state over Gazebo's internal topic, bridged into ROS 2 `/joint_states`, read by `gripper_mimic_bridge.py`, and mirrored back across `left_finger_joint`, `left_grip_link_joint`, `right_gear_joint`, `right_finger_joint`, and `right_grip_link_joint`.
 * **Live Dual-Sim Ready** — Works seamlessly in both **Gazebo Sim** (physics + cubes) and **RViz2** (synced live via `/joint_states` or standalone).
-* **Debugged from the Ground Up** — Resolved missing `JointStatePublisher` system plugins, unbridged `/world/arm_world/model/robotic_arm/joint_state` topics, and nested symlink/submodule Git issues to deliver a clean, reproducible ROS 2 workspace.
+* **One-Command Dual-Sim Launch (Gazebo + RViz2)** — `ros2 launch robotic_arm_description sim.launch.py use_rviz:=true` starts Gazebo Sim, `ros2_control` (`joint_state_broadcaster`, `arm_controller`, `gripper_controller`), MoveIt 2 (`move_group`), and RViz2 (`MotionPlanning`).
+
+---
+
+## MoveIt 2 Planning Groups & End-Effector Configuration
+
+* **`arm` planning group**: Kinematic chain from `base_link` to `gripper_base_link` (`joint_1`–`joint_5`), solved by `kdl_kinematics_plugin/KDLKinematicsPlugin` and executed via `arm_controller` (`FollowJointTrajectory`). Named states: `home`, `ready`.
+* **`gripper` planning group & end-effector**: Actuated by `joint_6` with `parent_link="gripper_base_link"` and `parent_group="arm"`, executed via `gripper_controller` (`FollowJointTrajectory`). Named states: `open` (`0.0`), `close` (`1.2`).
+* **Passive gripper linkage**: `right_gear_joint`, `left_finger_joint`, `right_finger_joint`, `left_grip_link_joint`, and `right_grip_link_joint` are declared as `<passive_joint>` in `robotic_arm.srdf` and mirrored in Gazebo by `gripper_mimic_bridge.py`.
 
 ---
 
@@ -27,6 +35,7 @@ A custom **6-DOF robotic arm** with a **synchronized parallel-linkage gripper** 
 | **Gazebo Arm Overview** | <img src="screenshots/zoom_view.png" alt="Gazebo overview of the robotic arm" width="480"> |
 | **RViz2 Live Sync** | <img src="screenshots/rviz2.png" alt="Robotic arm in RViz2" width="480"> |
 | **One-Command Dual-Sim Launch (Gazebo + RViz2)** | <img src="screenshots/cmd.png" alt="Gazebo Sim and RViz2 launched together with one command" width="480"> |
+| **MoveIt 2 + ros2_control + Gazebo Integration** | <img src="screenshots/MoveIt_2.png" alt="MoveIt 2 MotionPlanning with Gazebo and RViz2" width="480"> |
 
 
 ---
