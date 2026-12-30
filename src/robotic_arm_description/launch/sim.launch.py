@@ -41,7 +41,7 @@ def generate_launch_description():
     )
     use_moveit_arg = DeclareLaunchArgument(
         "use_moveit",
-        default_value="true",
+        default_value="false",
         description="Enable ros2_control trajectory controllers and MoveIt 2",
     )
     use_sim_time = LaunchConfiguration("use_sim_time")
@@ -288,7 +288,7 @@ def generate_launch_description():
     start_gripper_after_arm = RegisterEventHandler(
         OnProcessExit(
             target_action=arm_controller_spawner,
-            on_exit=[gripper_controller_spawner],
+            on_exit=[gripper_controller_spawner, rviz2],
         )
     )
 
@@ -306,7 +306,6 @@ def generate_launch_description():
             start_after_spawn,
             start_arm_after_jsb,
             start_gripper_after_arm,
-            rviz2,
             move_group,
         ]
     )
